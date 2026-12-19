@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>webshop-agent — Adatkezelési tájékoztató</title>
+<style>
+  body{font:16px/1.6 system-ui,sans-serif;max-width:42rem;margin:4rem auto;padding:0 1.25rem;color:#1a1a1a}
+  h1{font-size:1.5rem}
+  h2{font-size:1.1rem;margin-top:2rem}
+  code{background:#f2f2f2;padding:.1rem .3rem;border-radius:3px}
+  .date{color:#666}
+</style>
+</head>
+<body>
+<h1>Adatkezelési tájékoztató</h1>
+<p class="date">Hatályos: 2026. december 19.</p>
+
+<h2>1. Az alkalmazás</h2>
+<p>
+  A <strong>webshop-agent</strong> belső használatú, egyszemélyes piackutatási eszköz.
+  Nincs nyilvános felhasználói felülete, nem fogad regisztrációt, és nem kezeli harmadik
+  személyek adatait. Az alkalmazás kizárólag az üzemeltető saját gépén és saját szerverén fut.
+</p>
+
+<h2>2. Milyen adatokhoz fér hozzá</h2>
+<p>
+  Az alkalmazás a Google-fiókhoz a <code>https://www.googleapis.com/auth/adwords</code>
+  jogosultsággal csatlakozik, és ezt kizárólag a Google Ads API
+  <code>KeywordPlanIdeaService</code> végpontjának hívására használja: megadott kulcsszavak
+  becsült havi keresési volumenét, verseny-indexét és licitsávjait kérdezi le
+  Magyarországra, magyar nyelvre.
+</p>
+<p>
+  Az alkalmazás <strong>nem</strong> hoz létre és nem módosít hirdetést, kampányt vagy
+  költségkeretet, nem fér hozzá fizetési adatokhoz, és nem olvas ki ügyfél- vagy
+  konverziós adatokat.
+</p>
+
+<h2>3. Tárolás</h2>
+<p>
+  A hozzáférési adatok (OAuth client secret, refresh token) kizárólag az üzemeltető
+  gépén és szerverén, a fájlrendszerben, korlátozott jogosultsággal (<code>chmod 600</code>)
+  tárolódnak. Harmadik félnek nem kerülnek átadásra, és nem kerülnek verziókezelt
+  tárolóba. Az API-tól kapott kulcsszóadatok helyi JSON-fájlokban tárolódnak, személyes
+  adatot nem tartalmaznak.
+</p>
+
+<h2>4. Továbbítás, harmadik felek</h2>
+<p>
+  Az alkalmazás az adatokat nem továbbítja, nem értékesíti és nem teszi közzé.
+  Analitikát, hirdetési követőkódot és sütit nem használ.
+</p>
+
+<h2>5. Megőrzés és törlés</h2>
+<p>
+  A lekérdezett adatok az üzemeltető döntéséig maradnak a helyi fájlrendszeren, és
+  bármikor törölhetők. A Google-hozzáférés bármikor visszavonható a
+  <a href="https://myaccount.google.com/permissions">Google-fiók engedélyeinél</a>;
+  a visszavonás után az alkalmazás nem fér hozzá a fiókhoz.
+</p>
+
+<h2>6. Kapcsolat</h2>
+<p>E-mail: <a href="mailto:jdzoidberg@gmail.com">jdzoidberg@gmail.com</a></p>
+</body>
+</html>
